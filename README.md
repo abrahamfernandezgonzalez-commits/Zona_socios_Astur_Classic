@@ -1,15 +1,17 @@
-# Portal de socios · Club Astur Classic · V5
+# Portal de socios · Club Astur Classic · V5.1
 
-## Instalación
+## Instalación V5.1
 
-1. En el proyecto independiente de Apps Script de socios, sustituir el contenido
-   de Código.gs por el archivo Codigo_socios_V5.txt, suministrado por separado.
-   Guardar. Implementar > Gestionar implementaciones > editar la implementación
-   existente > Nueva versión > Implementar. Mantener sus permisos y URL /exec.
-2. Descomprimir este ZIP y subir su contenido a la raíz publicada de GitHub Pages
-   de socios. El archivo CNAME incluido conserva el subdominio actual.
-3. No subir Codigo_socios_V5.txt ni la hoja de datos de socios a GitHub.
-4. Recargar el portal con Ctrl+F5 y comprobar identificación y examen/diploma.
+Esta actualización restaura la estructura del repositorio. Descomprimir el ZIP
+completo y subir TODO su contenido a la raíz del repositorio de socios.
+La raíz contiene index.html (identificación), config.js (URL correcta de la
+implementación V5), CNAME y las carpetas assets/, panel-control/, examen/,
+generador-pro/, formacion-avanzada/, mi-actividad/ y examen-diploma/.
+No subir el index.html de panel-control a la raíz.
+
+No modificar Apps Script ni Google Sheets: se conserva la conexión que funcionaba.
+El nuevo panel abre el diploma como PDF local en una nueva pestaña.
+No subir datos ni credenciales al repositorio.
 
 ## Estructura
 

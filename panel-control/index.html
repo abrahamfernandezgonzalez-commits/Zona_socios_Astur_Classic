@@ -2,19 +2,31 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#063326">
 <title>Panel de control · Club Astur Classic</title>
 <link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="assets/panel.css">
 <link rel="icon" href="../assets/club-astur-classic.png" type="image/png"></head>
 <body data-portal-page="panel">
 <header id="siteHeader" class="header"></header>
 <main id="loadingView" class="status-main"><div class="status-box" role="status"><span class="spinner" aria-hidden="true"></span><p>Comprobando acceso…</p></div></main>
 <main id="sectionError" class="status-main" hidden><div class="status-box"><h1>No se pudo verificar tu sesión</h1><p>Comprueba la conexión e inténtalo de nuevo.</p><button id="sectionRetry" class="primary" type="button">Reintentar</button><a class="plain-link" href="../index.html" id="newAccess">Volver a identificación</a></div></main>
-<main id="sectionView" class="dashboard" hidden><div class="wrap">
-<section class="welcome" aria-labelledby="greeting"><div class="welcome-content"><div class="member-marker">Socio activo</div><h1 id="greeting" tabindex="-1"></h1><p>Bienvenido a tu espacio de socio.</p></div><div class="token-card"><div class="label">Tokens restantes</div><div class="token-value"><strong id="tokens">0</strong><small>disponibles</small></div><div class="token-meter" aria-hidden="true"><div id="fill"></div></div><p class="token-meta" id="tokenMeta"></p></div></section>
-<h2 class="section-title">Tus herramientas</h2>
-<div class="tools">
-<a class="tool" href="../generador-pro/index.html"><div class="tool-top"><span class="tool-icon" aria-hidden="true">▦</span><span class="soon">Próximamente</span></div><h3>Generador de tablas PRO</h3><p>Tablas adaptadas al odómetro y herramientas avanzadas para tus rallyes.</p><div class="tool-bottom"><span>Entrar al apartado</span><span>→</span></div></a>
-<a class="tool" href="../examen/index.html"><div class="tool-top"><span class="tool-icon" aria-hidden="true">✓</span><span class="soon" id="courseStatus">Consultando estado</span></div><h3>Examen y diploma</h3><p><span id="courseDetail">Consulta tu estado y tu diploma del curso básico de regularidad.</span></p><div class="tool-bottom"><span>Entrar al apartado</span><span>→</span></div></a>
-<a class="tool" href="../formacion-avanzada/index.html"><div class="tool-top"><span class="tool-icon" aria-hidden="true">▤</span><span class="soon">Próximamente</span></div><h3>Formación avanzada</h3><p>Contenidos y ejercicios para seguir mejorando en regularidad.</p><div class="tool-bottom"><span>Entrar al apartado</span><span>→</span></div></a>
-<a class="tool" href="../mi-actividad/index.html"><div class="tool-top"><span class="tool-icon" aria-hidden="true">◷</span><span class="soon">Próximamente</span></div><h3>Mi actividad</h3><p>Consulta tus herramientas utilizadas y el historial de tokens.</p><div class="tool-bottom"><span>Entrar al apartado</span><span>→</span></div></a>
+<main id="sectionView" class="dashboard premium-dashboard" hidden><div class="wrap">
+<section class="welcome member-hero" aria-labelledby="greeting">
+ <div class="welcome-content"><div class="member-marker">Socio activo</div><h1 id="greeting" tabindex="-1"></h1><p>Tu próxima etapa empieza aquí.</p></div>
+ <div class="token-card premium-token">
+  <div class="token-label-row"><span class="label">Tokens restantes</span><span class="token-emblem" aria-hidden="true">T</span></div>
+  <div class="token-value"><strong id="tokens">0</strong><small>disponibles</small></div>
+  <div class="token-meter" aria-hidden="true"><div id="fill"></div></div>
+  <p class="token-meta" id="tokenMeta"></p>
+ </div>
+</section>
+<div class="tools-heading"><h2 class="section-title">Tus herramientas</h2></div>
+<div class="tools premium-tools">
+ <a class="tool feature-tile" href="../generador-pro/index.html"><div class="tool-top"><span class="feature-icon icon-table" aria-hidden="true"><i></i></span><span class="soon">Próximamente</span></div><h3>Generador de tablas PRO</h3><p>Prepara tablas de tiempos adaptadas a tu odómetro.</p><div class="tile-footer"><span class="tile-link">Abrir herramienta <span aria-hidden="true">→</span></span></div></a>
+ <article class="tool feature-tile course-tile"><div class="tool-top"><span class="feature-icon icon-certificate" aria-hidden="true"><i>✓</i></span><span class="soon course-status" id="courseStatus">Consultando estado</span></div><h3>Curso básico de regularidad</h3><p id="courseDetail">Consulta tu estado y tu diploma del curso básico de regularidad.</p>
+  <div class="tile-footer course-actions"><a class="course-button" href="../examen/examen.html">Curso / examen <span aria-hidden="true">→</span></a><a class="pdf-button" id="diplomaDownload" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1"><span class="pdf-mark" aria-hidden="true">PDF</span> Diploma <span aria-hidden="true">↗</span></a></div>
+  <p id="pdfNotice" class="pdf-notice" role="status"></p>
+ </article>
+ <a class="tool feature-tile" href="../formacion-avanzada/index.html"><div class="tool-top"><span class="feature-icon icon-book" aria-hidden="true"><i></i></span><span class="soon">Próximamente</span></div><h3>Formación avanzada</h3><p>Perfecciona tu técnica con contenidos y ejercicios prácticos.</p><div class="tile-footer"><span class="tile-link">Abrir formación <span aria-hidden="true">→</span></span></div></a>
+ <a class="tool feature-tile" href="../mi-actividad/index.html"><div class="tool-top"><span class="feature-icon icon-clock" aria-hidden="true"><i></i></span><span class="soon">Próximamente</span></div><h3>Mi actividad</h3><p>Consulta tus herramientas utilizadas y tu historial de tokens.</p><div class="tile-footer"><span class="tile-link">Ver actividad <span aria-hidden="true">→</span></span></div></a>
 </div>
 <div class="dashboard-footer"><span>Acceder al portal no consume tokens.</span><a id="schoolLink" href="https://escuela.clubasturclassic.club/" data-exit>Volver a la escuela pública →</a></div>
 </div></main>
@@ -23,4 +35,6 @@
 <script src="../assets/api.js"></script>
 <script src="../assets/session.js"></script>
 <script src="../assets/layout.js"></script>
+<script src="assets/diploma-pdf.js"></script>
+<script src="assets/panel.js"></script>
 <script src="../assets/section.js"></script></body></html>
