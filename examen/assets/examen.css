@@ -1,0 +1,21 @@
+.exam-summary{margin:22px 0;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:24px;border:1px solid var(--line);border-radius:14px;background:white}
+.exam-summary h2{color:var(--green);font-size:1.28rem;letter-spacing:-.03em}.exam-summary p{margin-top:5px;color:var(--muted);font-size:.92rem}
+.exam-quota{border-left:1px solid var(--line);padding-left:22px;display:grid;min-width:170px}.exam-quota strong{font-size:2rem;color:var(--green);line-height:1;font-variant-numeric:tabular-nums}.exam-quota span{font-size:.75rem;color:var(--muted);margin-top:7px}
+.exam-tools .tool{min-height:208px}.diploma-tool:hover{transform:none}.diploma-tool .button-dark{margin-top:16px}.locked-text{margin-top:auto;padding-top:16px;font-size:.81rem;color:var(--muted)}
+.diploma-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:20px auto;max-width:1070px}.diploma-actions .button-dark{border:0;margin:0}
+.certificate{position:relative;margin:0 auto;max-width:1070px;min-height:560px;background:#fcfaf2;border:10px solid #073629;padding:14px;color:#16382b;text-align:center;box-shadow:0 12px 35px #0f352321}
+.cert-inner{border:1px solid #ae884b;min-height:530px;padding:32px 32px 25px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cert-logo{width:80px;height:80px;object-fit:contain;margin-bottom:12px}.cert-brand{font-weight:850;font-size:.75rem;letter-spacing:.2em;color:#214a39}.cert-school{font-weight:600;font-size:.88rem;margin-top:3px;color:#566b60}
+.certificate h2{font-family:Georgia,serif;font-size:clamp(1.7rem,4vw,3rem);font-weight:normal;line-height:1.12;margin:24px 0 16px;color:#073629}.cert-award,.cert-copy{font-size:.92rem;color:#5d6b61}
+.cert-name{font-family:Georgia,serif;font-weight:700;font-size:clamp(1.7rem,4vw,2.7rem);overflow-wrap:anywhere;line-height:1.12;margin:13px 0 18px;max-width:100%}
+.certificate h3{font-size:clamp(1.1rem,2.7vw,1.55rem);font-weight:850;line-height:1.2;margin:7px 0}.cert-rule{height:2px;width:95px;background:#ae884b;margin:25px auto 18px}.cert-date{font-size:.9rem}.cert-footer{margin:24px 0 0;color:#6b756c;font-size:.72rem;letter-spacing:.055em}.cert-help{text-align:center;color:var(--muted);font-size:.82rem;margin-top:16px}
+@media(max-width:600px){.exam-summary{display:block;padding:18px}.exam-quota{border:0;border-top:1px solid var(--line);padding:16px 0 0;margin-top:15px}.certificate{padding:7px;border-width:6px;min-height:0}.cert-inner{min-height:460px;padding:20px 12px}.cert-logo{width:65px;height:65px}.cert-brand{font-size:.62rem}.certificate h2{margin-top:18px}}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+ html,body{background:white!important;display:block!important;min-height:0!important;margin:0!important;padding:0!important;color:#16382b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body[data-exam-page="diploma"] .header,body[data-exam-page="diploma"] .footer,.breadcrumbs,.section-intro,.diploma-actions,.cert-help,.status-main,.placeholder-panel{display:none!important}
+ .section-main,.section-main>.wrap{padding:0!important;margin:0!important;max-width:none!important}
+ .certificate{margin:0 auto;width:100%;max-width:277mm;min-height:175mm;height:175mm;box-shadow:none;border-width:3mm;padding:4mm;break-inside:avoid}
+ .cert-inner{height:100%;min-height:0;padding:7mm}.cert-logo{width:21mm;height:21mm;margin-bottom:2mm}.cert-brand{font-size:10pt}.cert-school{font-size:11pt}
+ .certificate h2{font-size:30pt;margin:5mm 0 3mm}.cert-name{font-size:29pt;margin:3mm 0 4mm}.cert-award,.cert-copy{font-size:11pt}.certificate h3{font-size:18pt}.cert-rule{margin:5mm 0 4mm}.cert-date{font-size:11pt}.cert-footer{margin-top:5mm;font-size:9pt}
+}

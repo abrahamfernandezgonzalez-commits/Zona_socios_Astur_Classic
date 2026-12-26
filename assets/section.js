@@ -10,11 +10,19 @@
    $('greeting').textContent=saludo+', '+s.nombre;
    $('tokens').textContent=s.restantes;
    $('tokenMeta').textContent='Temporada '+s.temporada+' · Asignación anual: '+s.anuales;
+   if($('courseStatus')){
+     $('courseStatus').textContent=s.apto===true?'APTO':s.apto===false?'Sin superar':'Estado no disponible';
+     if($('courseDetail'))$('courseDetail').textContent=s.apto===true
+       ?'Curso básico superado el '+s.fechaApto+'. Consulta tu diploma.'
+       :s.apto===false?'Examen pendiente. Consigue la asignación de 10 tokens con el curso.'
+       :'Consulta tu estado y diploma del curso básico de regularidad.';
+   }
    $('fill').style.width=(s.anuales>0?Math.min(100,s.restantes/s.anuales*100):0)+'%';
  }
  let sequence=0, timer=null;
  function hide(){
    $('sectionView').hidden=true;layout.hideMember();
+   if(window.AsturMemberPage)window.AsturMemberPage.hide();
    $('loadingView').hidden=false;$('sectionError').hidden=true;
  }
  function leave(){
@@ -29,6 +37,7 @@
      if(current!==sequence)return;
      if(!result){leave();return;}
      layout.showMember(result.socio);showPanel(result.socio);
+     if(window.AsturMemberPage)window.AsturMemberPage.show(result.socio);
      $('loadingView').hidden=true;$('sectionView').hidden=false;
      clearTimeout(timer);timer=setTimeout(leave,Math.max(0,result.vence-Date.now()));
    }catch(_){

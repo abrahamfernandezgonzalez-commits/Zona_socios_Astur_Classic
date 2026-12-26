@@ -2,8 +2,9 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#063326">
 <title>Examen y diploma · Club Astur Classic</title>
 <link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="assets/examen.css">
 <link rel="icon" href="../assets/club-astur-classic.png" type="image/png"></head>
-<body data-portal-page="section">
+<body data-portal-page="section" data-exam-page="menu">
 <header id="siteHeader" class="header"></header>
 <main id="loadingView" class="status-main"><div class="status-box" role="status"><span class="spinner" aria-hidden="true"></span><p>Comprobando acceso…</p></div></main>
 <main id="sectionError" class="status-main" hidden><div class="status-box"><h1>No se pudo verificar tu sesión</h1><p>Comprueba la conexión e inténtalo de nuevo.</p><button id="sectionRetry" class="primary" type="button">Reintentar</button><a class="plain-link" href="../panel-control/index.html">← Volver al panel</a></div></main>
@@ -11,17 +12,26 @@
 <div class="wrap">
 <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="../panel-control/index.html">Panel de control</a><span aria-hidden="true">/</span><span aria-current="page">Examen y diploma</span></nav>
 <section class="section-intro">
-<div class="section-heading"><span class="tool-icon section-icon" aria-hidden="true">✓</span><div><h1>Examen y diploma</h1><p>Acredita tus conocimientos de regularidad.</p></div></div>
-<span class="soon">Próximamente</span>
+<div class="section-heading"><span class="tool-icon section-icon" aria-hidden="true">✓</span><div><h1>Examen y diploma</h1><p>Curso básico de regularidad.</p></div></div>
+<span class="soon" id="examStatus">Consultando estado</span>
 </section>
-<!-- INICIO CONTENIDO DE LA HERRAMIENTA: sustituir únicamente este bloque al desarrollar el apartado. -->
-<section class="placeholder-panel" aria-labelledby="pending"><div class="placeholder-symbol" aria-hidden="true">✓</div><h2 id="pending">Estamos preparando esta herramienta</h2><p>Aquí podrás realizar la evaluación final y, cuando esté disponible, generar tu diploma de la Escuela de Regularidad.</p><a class="button-dark" href="../panel-control/index.html">← Volver al panel de control</a><small>Esta página no consume tokens.</small></section>
-<!-- FIN CONTENIDO DE LA HERRAMIENTA -->
+
+<div class="exam-summary" aria-live="polite">
+  <div><h2 id="examSummary">Consultando estado del curso…</h2><p id="examDetail"></p></div>
+  <div class="exam-quota"><strong id="examAnnual">—</strong><span>tokens de asignación anual</span></div>
+</div>
+<div class="tools exam-tools">
+  <a class="tool" href="examen.html"><div class="tool-top"><span class="tool-icon" aria-hidden="true">✓</span><span class="soon">Próximamente</span></div><h3>Examen final</h3><p>20 preguntas tipo test · mínimo 15 aciertos (75 %) · intentos ilimitados.</p><div class="tool-bottom"><span>Ver examen</span><span>→</span></div></a>
+  <article class="tool diploma-tool"><div class="tool-top"><span class="tool-icon" aria-hidden="true">▤</span><span class="soon" id="diplomaStatus">Consultando estado</span></div><h3>Mi diploma</h3><p id="diplomaDetail">Diploma personalizado del curso básico de regularidad.</p><a id="openDiploma" class="button-dark" href="diploma.html" hidden>Ver y descargar diploma →</a><span class="locked-text" id="diplomaLocked" hidden>Disponible al superar el examen.</span></article>
+</div>
+<div class="dashboard-footer"><span>El examen y el diploma no consumen tokens.</span><a href="../panel-control/index.html">← Volver al panel de control</a></div>
+
 </div></main>
 <footer id="siteFooter" class="footer"></footer>
 <script src="../config.js"></script>
 <script src="../assets/api.js"></script>
 <script src="../assets/session.js"></script>
 <script src="../assets/layout.js"></script>
+<script src="assets/examen.js"></script>
 <script src="../assets/section.js"></script>
 </body></html>
