@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#063326">
+<title>Panel de control · Club Astur Classic</title>
+<link rel="stylesheet" href="../assets/portal.css">
+<link rel="icon" href="../assets/club-astur-classic.png" type="image/png"></head>
+<body data-portal-page="panel">
+<header id="siteHeader" class="header"></header>
+<main id="loadingView" class="status-main"><div class="status-box" role="status"><span class="spinner" aria-hidden="true"></span><p>Comprobando acceso…</p></div></main>
+<main id="sectionError" class="status-main" hidden><div class="status-box"><h1>No se pudo verificar tu sesión</h1><p>Comprueba la conexión e inténtalo de nuevo.</p><button id="sectionRetry" class="primary" type="button">Reintentar</button><a class="plain-link" href="../index.html" id="newAccess">Volver a identificación</a></div></main>
+<main id="sectionView" class="dashboard" hidden><div class="wrap">
+<section class="welcome" aria-labelledby="greeting"><div class="welcome-content"><div class="member-marker">Socio activo</div><h1 id="greeting" tabindex="-1"></h1><p>Bienvenido a tu espacio de socio.</p></div><div class="token-card"><div class="label">Tokens restantes</div><div class="token-value"><strong id="tokens">0</strong><small>disponibles</small></div><div class="token-meter" aria-hidden="true"><div id="fill"></div></div><p class="token-meta" id="tokenMeta"></p></div></section>
+<h2 class="section-title">Tus herramientas</h2>
+<div class="tools">
+<a class="tool" href="../generador-pro/index.html"><div class="tool-top"><span class="tool-icon" aria-hidden="true">▦</span><span class="soon">Próximamente</span></div><h3>Generador de tablas PRO</h3><p>Tablas adaptadas al odómetro y herramientas avanzadas para tus rallyes.</p><div class="tool-bottom"><span>Entrar al apartado</span><span>→</span></div></a>
+<a class="tool" href="../examen/index.html"><div class="tool-top"><span class="tool-icon" aria-hidden="true">✓</span><span class="soon">Próximamente</span></div><h3>Examen y diploma</h3><p>Pon a prueba tus conocimientos y consigue tu diploma de la escuela.</p><div class="tool-bottom"><span>Entrar al apartado</span><span>→</span></div></a>
+<a class="tool" href="../formacion-avanzada/index.html"><div class="tool-top"><span class="tool-icon" aria-hidden="true">▤</span><span class="soon">Próximamente</span></div><h3>Formación avanzada</h3><p>Contenidos y ejercicios para seguir mejorando en regularidad.</p><div class="tool-bottom"><span>Entrar al apartado</span><span>→</span></div></a>
+<a class="tool" href="../mi-actividad/index.html"><div class="tool-top"><span class="tool-icon" aria-hidden="true">◷</span><span class="soon">Próximamente</span></div><h3>Mi actividad</h3><p>Consulta tus herramientas utilizadas y el historial de tokens.</p><div class="tool-bottom"><span>Entrar al apartado</span><span>→</span></div></a>
+</div>
+<div class="dashboard-footer"><span>Acceder al portal no consume tokens.</span><a id="schoolLink" href="https://escuela.clubasturclassic.club/" data-exit>Volver a la escuela pública →</a></div>
+</div></main>
+<footer id="siteFooter" class="footer"></footer>
+<script src="../config.js"></script>
+<script src="../assets/api.js"></script>
+<script src="../assets/session.js"></script>
+<script src="../assets/layout.js"></script>
+<script src="../assets/section.js"></script></body></html>
