@@ -2,6 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#063326">
 <title>Generador de tablas PRO · Club Astur Classic</title>
 <link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="assets/generador.css?v=7">
 <link rel="icon" href="../assets/club-astur-classic.png" type="image/png"></head>
 <body data-portal-page="section">
 <header id="siteHeader" class="header"></header>
@@ -10,18 +11,152 @@
 <main id="sectionView" class="section-main" hidden>
 <div class="wrap">
 <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="../panel-control/index.html">Panel de control</a><span aria-hidden="true">/</span><span aria-current="page">Generador de tablas PRO</span></nav>
-<section class="section-intro">
-<div class="section-heading"><span class="tool-icon section-icon" aria-hidden="true">▦</span><div><h1>Generador de tablas PRO</h1><p>Tablas de regularidad adaptadas a los puntos exactos del odómetro.</p></div></div>
-<span class="soon">Próximamente</span>
+<div class="pro-content">
+<section aria-labelledby="main-tool-title" class="tool-hero screen">
+<div class="tool-hero-copy">
+<div class="hero-overline"><span class="tiny-lime-line"></span>ZONA PRIVADA · GENERADOR PRO</div>
+<h1 id="main-tool-title">Generador de <em>tablas PRO</em></h1>
+<p>Tablas de regularidad con referencias exactas de tu odómetro. Configura los tramos y genera tu PDF definitivo.</p>
+</div>
+<div aria-hidden="true" class="table-illustration">
+<div class="table-paper">
+<div class="table-paper-heading"><span></span><i></i><i></i></div>
+<div class="table-paper-row"><b>0,000</b><span>48</span><span>00:00</span></div>
+<div class="table-paper-row"><b>1,175</b><span>40</span><span>01:28</span></div>
+<div class="table-paper-row"><b>1,808</b><span>39</span><span>02:25</span></div>
+<div class="table-paper-row"><b>3,377</b><span>43</span><span>04:49</span></div>
+<div class="table-paper-row"><b>4,353</b><span>45</span><span>06:11</span></div>
+</div>
+<div class="table-illustration-circle">✓</div>
+</div>
 </section>
-<!-- INICIO CONTENIDO DE LA HERRAMIENTA: sustituir únicamente este bloque al desarrollar el apartado. -->
-<section class="placeholder-panel" aria-labelledby="pending"><div class="placeholder-symbol" aria-hidden="true">▦</div><h2 id="pending">Estamos preparando esta herramienta</h2><p>Aquí incorporaremos el generador avanzado para socios, con las opciones de configuración y las tablas optimizadas para tus rallyes.</p><a class="button-dark" href="../panel-control/index.html">← Volver al panel de control</a><small>Esta página no consume tokens.</small></section>
-<!-- FIN CONTENIDO DE LA HERRAMIENTA -->
+
+<form class="screen" id="editor" novalidate="">
+<section aria-labelledby="rally-data" class="panel rally-panel"><h2 class="numbered-title" id="rally-data">Datos del rally y participante</h2>
+<div class="identity-fields" id="identity-fields">
+<div class="identity-grid">
+<label for="rally">Nombre del rally <span class="req-star">*</span>
+<input autocomplete="off" id="rally" maxlength="90" name="rally" placeholder="Ej. Rallye de Regularidad Astur Classic"/>
+</label>
+<label for="rally-place">Lugar del rally <span class="req-star">*</span>
+<input id="rally-place" maxlength="100" name="rally-place" placeholder="Ej. Gijón, Asturias" type="text"/>
+</label>
+<label for="participant-name">Nombre y apellidos <span class="req-star">*</span>
+<input autocomplete="name" id="participant-name" maxlength="120" name="participant-name" placeholder="Nombre del participante" type="text"/>
+</label>
+<label for="participant-email">Correo electrónico <span class="req-star">*</span>
+<input autocomplete="email" id="participant-email" maxlength="254" name="participant-email" placeholder="tu@correo.es" type="email"/>
+</label>
+</div>
+<div class="data-privacy">
+  <p>Club Astur Classic utilizará estos datos para registrar tu solicitud de impresión y el consumo de tokens. Para consultas sobre tus datos: <a href="mailto:clubasturclassic@gmail.com">clubasturclassic@gmail.com</a>.</p>
+  <label class="news-optin" for="news-optin">
+    <input id="news-optin" type="checkbox"/>
+    <span>Quiero recibir por email información de los próximos rallyes y actividades de Club Astur Classic. <strong>Opcional.</strong></span>
+  </label>
+</div>
+</div>
+<div class="rally-settings">
+<div class="setting-column">
+<section aria-labelledby="calibration-heading" class="setting-card">
+<h3 id="calibration-heading"><label for="factor">Factor de calibración <span class="setting-tag">Obligatorio</span></label></h3>
+<input aria-describedby="factor-brief" id="factor" inputmode="decimal" maxlength="16" placeholder="Ej. 0,980"/>
+<p class="setting-brief" id="factor-brief">Introduce el factor de tu coche para este rally. Es necesario para calcular las referencias exactas de tu odómetro.</p>
+</section>
+<details class="setting-help-drop">
+<summary>Ayuda · Factor de calibración</summary>
+<div class="setting-help" id="factor-help">
+<p>Mide con tu coche el tramo de calibración indicado por el organizador. Así obtienes el factor de corrección para este rally.</p>
+<p class="setting-example"><strong>Factor = distancia medida por tu coche ÷ distancia oficial del tramo de calibración.</strong></p>
+<p>Si el organizador mide <strong>1.000 m</strong> y tu coche marca <strong>980 m</strong>, el factor es <strong>980 ÷ 1.000 = 0,980</strong>.</p>
+<p>Si tu coche mide menos que el organizador, el factor es <strong>menor que 1</strong>.</p>
+<p>Con este factor, la app calcula <strong>REF = DIS × factor</strong>: la distancia oficial adaptada a lo que marca tu odómetro. Por ejemplo, 1.000 m oficiales corresponden a 980 m en tu coche.</p>
+<p>El generador PRO sitúa las filas regulares en lecturas exactas del odómetro y calcula la distancia oficial y el tiempo correspondientes.</p>
+</div>
+</details>
+</div>
+<div class="setting-column">
+<section aria-labelledby="interval-heading" class="setting-card">
+<h3 id="interval-heading"><label for="step">Filas cada (metros)</label></h3>
+<input aria-describedby="step-brief" id="step" inputmode="numeric" maxlength="8" value="100"/>
+<p class="setting-brief" id="step-brief">Indica cada cuántos metros de tu odómetro quieres una referencia. Por defecto, cada 100 m.</p>
+</section>
+<details class="setting-help-drop">
+<summary>Ayuda · Filas cada (metros)</summary>
+<div class="setting-help" id="step-help">
+<p>Este número indica la separación entre las filas normales de la tabla, siempre sobre la <strong>lectura de tu odómetro (REF)</strong>, no sobre la distancia oficial.</p>
+<p class="setting-example">Con <strong>500 m</strong>, aparecen referencias a 500, 1.000 y 1.500 m…<br/>Con <strong>100 m</strong>, aparecen a 100, 200 y 300 m…</p>
+<p>La <strong>salida</strong>, los <strong>cambios de media</strong> y la <strong>meta</strong> siempre tienen su propia fila, aunque no coincidan con ese intervalo.</p>
+<p>Para cada lectura exacta del odómetro se calcula la distancia oficial (REF ÷ factor) y su tiempo ideal. Los cambios de media y la meta se conservan en su distancia oficial exacta.</p>
+</div>
+</details>
+</div>
+</div>
+<p class="error" id="rally-error" role="alert"></p>
+</section>
+<section aria-labelledby="stages-title" class="panel">
+<div class="bar"><div><h2 id="stages-title">Tramos y cambios de media</h2></div><div class="actions">
+<button class="add-stage" id="add-stage" type="button">+ Añadir tramo</button>
+<button id="show" type="button">Generar tablas</button>
+<button class="primary" id="pdf" type="button">Imprimir / Guardar PDF</button>
+</div></div>
+<p class="pro-cost"><strong>1 token por PDF definitivo</strong> · Generar y modificar las tablas es gratuito. <span id="pro-balance"></span></p><p class="pdf-status screen" id="pdf-status" role="status" aria-live="polite"></p>
+<p class="muted">Cada fila indica <strong>Desde</strong> dónde empieza una media, <strong>Hasta</strong> dónde se mantiene y su <strong>velocidad</strong>. «Desde» se rellena solo: la primera fila empieza en 0 y las siguientes toman el «Hasta» anterior. Solo tienes que escribir <strong>Hasta</strong> y <strong>Media</strong>. El último «Hasta» es la meta.</p>
+<section aria-labelledby="summary-title" class="rally-summary">
+<h3 id="summary-title">Resumen del rally</h3>
+<dl class="summary-grid">
+<div><dt>Tramos</dt><dd id="total-stages">0</dd></div>
+<div><dt>Kilómetros de tramo</dt><dd id="total-km">0,000</dd></div>
+<div><dt>Cambios de media</dt><dd id="total-changes">0</dd></div>
+</dl>
+<p class="muted" id="pending"></p>
+</section>
+<p class="error" id="error" role="alert"></p>
+<div id="stages"></div>
+</section>
+</form><details class="screen panel minicourse-toggle">
+<summary>Ayuda · Cómo leer las tablas de regularidad</summary>
+<p>En un tramo de regularidad no se trata de llegar antes, sino de pasar por cada punto en el tiempo que corresponde a la media indicada.</p>
+<dl class="course-columns">
+<div><dt>DIS</dt><dd>Distancia oficial desde la salida del tramo.</dd></div>
+<div><dt>VEL</dt><dd>Velocidad media que toca a partir de ese punto.</dd></div>
+<div><dt>REF</dt><dd>Lectura prevista del odómetro puesto a cero en la salida. Las filas regulares coinciden exactamente con el intervalo elegido.</dd></div>
+<div><dt>TIE</dt><dd>Tiempo ideal acumulado desde la salida.</dd></div>
+</dl>
+<p class="course-example"><strong>Ejemplo sencillo:</strong> imagina un tramo de <strong>2 km</strong>. El primer kilómetro se hace a <strong>36 km/h</strong> (tiempo: <strong>1:40</strong>) y el segundo a <strong>40 km/h</strong> (tiempo: <strong>1:30</strong>). El tiempo ideal al llegar a meta es <strong>3:10</strong>. El reloj no se pone a cero al cambiar de media.</p>
+<p>Calcula el factor de calibración de tu coche para ese rally. Te ayudará a relacionar lo que marca tu odómetro con las distancias del rutómetro y a identificar mejor los cruces y otras referencias del recorrido.</p>
+</details>
+<section aria-label="Tablas calculadas" class="panel" hidden="" id="preview"></section>
+</div>
 </div></main>
+<div class="print-lock">Genera el PDF definitivo mediante el botón «Imprimir / Guardar PDF» para registrar y autorizar esta impresión.</div>
+<template id="stage-template">
+<section class="stage">
+<div class="bar stage-head"><h3></h3><button class="remove delete-stage" type="button">Eliminar tramo</button></div>
+<div class="stage-body">
+<label class="stage-name-field">Nombre del tramo<input class="name" maxlength="90" placeholder="Opcional"/></label>
+<div class="segments"></div>
+<button class="add-change" type="button">+ Añadir cambio de media</button>
+</div>
+</section>
+</template>
+<template id="segment-template">
+<fieldset class="segment">
+<legend></legend>
+<div class="change">
+<label>Desde (km oficiales)<input class="from" readonly="" title="Se calcula automáticamente con el Hasta de la fila anterior" type="text" value="0,000"/></label>
+<label>Hasta (km oficiales)<input class="until" inputmode="decimal" maxlength="12" placeholder="Ej. 1,250"/></label>
+<label><span class="speed-label">Media (km/h)</span><input class="speed" inputmode="decimal" maxlength="12" placeholder="Ej. 36"/></label>
+<button class="remove delete-change" type="button">Eliminar cambio</button>
+</div>
+</fieldset>
+</template>
 <footer id="siteFooter" class="footer"></footer>
 <script src="../config.js"></script>
-<script src="../assets/api.js"></script>
-<script src="../assets/session.js"></script>
+<script src="../assets/api.js?v=7"></script>
+<script src="../assets/session.js?v=7"></script>
 <script src="../assets/layout.js"></script>
-<script src="../assets/section.js"></script>
+<script src="assets/calculo.js?v=7"></script>
+<script src="assets/generador.js?v=7"></script>
+<script src="../assets/section.js?v=7"></script>
 </body></html>

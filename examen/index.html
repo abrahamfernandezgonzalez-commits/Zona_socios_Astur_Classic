@@ -1,37 +1,32 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#063326">
-<title>Examen y diploma · Club Astur Classic</title>
-<link rel="stylesheet" href="../assets/portal.css">
-<link rel="stylesheet" href="assets/examen.css">
-<link rel="icon" href="../assets/club-astur-classic.png" type="image/png"></head>
-<body data-portal-page="section" data-exam-page="menu">
+<title>Examen final de regularidad · Club Astur Classic</title>
+<link rel="stylesheet" href="../assets/portal.css"><link rel="stylesheet" href="assets/examen.css?v=7"><link rel="icon" href="../assets/club-astur-classic.png" type="image/png"></head>
+<body data-portal-page="section" data-exam-page="exam">
 <header id="siteHeader" class="header"></header>
 <main id="loadingView" class="status-main"><div class="status-box" role="status"><span class="spinner" aria-hidden="true"></span><p>Comprobando acceso…</p></div></main>
 <main id="sectionError" class="status-main" hidden><div class="status-box"><h1>No se pudo verificar tu sesión</h1><p>Comprueba la conexión e inténtalo de nuevo.</p><button id="sectionRetry" class="primary" type="button">Reintentar</button><a class="plain-link" href="../panel-control/index.html">← Volver al panel</a></div></main>
-<main id="sectionView" class="section-main" hidden>
-<div class="wrap">
-<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="../panel-control/index.html">Panel de control</a><span aria-hidden="true">/</span><span aria-current="page">Examen y diploma</span></nav>
-<section class="section-intro">
-<div class="section-heading"><span class="tool-icon section-icon" aria-hidden="true">✓</span><div><h1>Examen y diploma</h1><p>Curso básico de regularidad.</p></div></div>
-<span class="soon" id="examStatus">Consultando estado</span>
+<main id="sectionView" class="section-main exam-page" hidden><div class="wrap">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="../panel-control/index.html">Panel de control</a><span aria-hidden="true">/</span><span aria-current="page">Examen final</span></nav>
+<section class="section-intro exam-hero"><div class="section-heading"><span class="tool-icon section-icon" aria-hidden="true">✓</span><div><h1>Examen de regularidad básica</h1><p>Evaluación del curso de la Escuela de Regularidad.</p></div></div><span class="soon" id="examStatus">Consultando estado</span></section>
+<div id="examLoading" class="exam-loading" role="status"><span class="spinner" aria-hidden="true"></span><p>Preparando el examen…</p></div>
+<div id="examError" class="exam-alert" role="alert" hidden><p id="examErrorText"></p><button id="reloadExam" type="button" class="button-outline">Reintentar</button><a href="../panel-control/index.html" class="button-outline">Volver al panel</a></div>
+<section id="examIntro" class="exam-intro" hidden>
+ <div class="exam-intro-main"><h2>¿Preparado para el examen?</h2><p id="introStatus">Demuestra lo aprendido y obtén tu acreditación del curso básico.</p>
+ <div class="exam-facts"><div><strong>20</strong><span>preguntas</span></div><div><strong>30</strong><span>minutos</span></div><div><strong>75 %</strong><span>para aprobar</span></div></div>
+ <ul class="exam-rules"><li>Cuatro opciones, una sola respuesta correcta por pregunta.</li><li>Necesitas al menos 15 aciertos. Los errores y las preguntas en blanco no restan.</li><li>El tiempo empieza al pulsar «Comenzar examen» y no se pausa al salir de la página.</li><li>Intentos ilimitados y sin consumo de tokens. Podrás revisar los errores al terminar.</li></ul>
+ <div class="exam-start-actions"><button class="button-dark exam-primary" id="startExam" type="button">Comenzar examen →</button><a class="button-outline" href="../panel-control/index.html">Volver al panel</a></div></div>
+ <aside class="exam-side"><h2>Distribución de preguntas</h2><ol class="block-distribution"><li><span>Fundamentos y preparación</span><strong>2</strong></li><li><span>Calibración y odómetro</span><strong>4</strong></li><li><span>Rutómetro y navegación</span><strong>3</strong></li><li><span>Cronometraje</span><strong>4</strong></li><li><span>Regularidad y tablas</span><strong>5</strong></li><li><span>Resolución de incidencias</span><strong>2</strong></li></ol><div class="reward-info"><strong>+5 tokens</strong><p>Al aprobar por primera vez, obtienes cinco tokens adicionales y tu diploma. Tu asignación anual aumenta en cinco.</p></div></aside>
 </section>
-
-<div class="exam-summary" aria-live="polite">
-  <div><h2 id="examSummary">Consultando estado del curso…</h2><p id="examDetail"></p></div>
-  <div class="exam-quota"><strong id="examAnnual">—</strong><span>tokens de asignación anual</span></div>
-</div>
-<div class="tools exam-tools">
-  <a class="tool" href="examen.html"><div class="tool-top"><span class="tool-icon" aria-hidden="true">✓</span><span class="soon">Próximamente</span></div><h3>Examen final</h3><p>20 preguntas tipo test · mínimo 15 aciertos (75 %) · intentos ilimitados.</p><div class="tool-bottom"><span>Ver examen</span><span>→</span></div></a>
-  <article class="tool diploma-tool"><div class="tool-top"><span class="tool-icon" aria-hidden="true">▤</span><span class="soon" id="diplomaStatus">Consultando estado</span></div><h3>Mi diploma</h3><p id="diplomaDetail">Diploma personalizado del curso básico de regularidad.</p><a id="openDiploma" class="button-dark" href="diploma.html" hidden>Ver y descargar diploma →</a><span class="locked-text" id="diplomaLocked" hidden>Disponible al superar el examen.</span></article>
-</div>
-<div class="dashboard-footer"><span>El examen y el diploma no consumen tokens.</span><a href="../panel-control/index.html">← Volver al panel de control</a></div>
-
+<section id="examActive" hidden aria-label="Preguntas del examen">
+ <div class="exam-progress-bar" id="examProgressBar"><div class="progress-time"><span>Tiempo restante</span><strong id="examClock" aria-live="off">30:00</strong></div><div class="progress-answers"><div class="progress-label"><strong id="answeredCount">0 de 20 respondidas</strong><span id="saveStatus" role="status">Sin cambios</span></div><progress id="answerProgress" value="0" max="20" aria-label="Preguntas respondidas"></progress></div><button id="jumpSubmit" class="button-outline progress-jump" type="button">Ir a corregir ↓</button></div>
+ <div id="questionBlocks" class="question-blocks"></div>
+ <div class="exam-end" id="examEnd"><div><h2>Entregar y corregir</h2><p id="submissionNote">Cuando termines, pulsa corregir para ver tu resultado.</p></div><div class="exam-end-actions"><button type="button" id="abandonExam" class="button-outline">Abandonar intento</button><button type="button" id="submitExam" class="button-dark exam-primary">Corregir examen</button></div></div>
+</section>
+<section id="examResult" hidden aria-label="Resultado del examen"><div class="result-top" id="resultTop"><div><span class="result-label" id="resultLabel"></span><h2 id="resultHeading" tabindex="-1"></h2><p id="resultText"></p></div><div class="result-score"><strong id="resultScore">0/20</strong><span id="resultPercent">0 % de aciertos</span></div></div>
+ <div class="result-actions"><a class="button-dark exam-primary" href="../panel-control/index.html">Volver al panel</a><button type="button" id="retryExam" class="button-outline">Realizar otro examen</button></div>
+ <div class="result-blocks" id="resultBlocks" aria-label="Resultados por bloque"></div><h2 class="review-title" id="reviewTitle">Revisión de errores</h2><div id="reviewQuestions"></div>
+</section>
 </div></main>
 <footer id="siteFooter" class="footer"></footer>
-<script src="../config.js"></script>
-<script src="../assets/api.js"></script>
-<script src="../assets/session.js"></script>
-<script src="../assets/layout.js"></script>
-<script src="assets/examen.js"></script>
-<script src="../assets/section.js"></script>
-</body></html>
+<script src="../config.js"></script><script src="../assets/api.js?v=7"></script><script src="../assets/session.js?v=7"></script><script src="../assets/layout.js"></script><script src="assets/examen.js?v=7"></script><script src="../assets/section.js?v=7"></script></body></html>

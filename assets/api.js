@@ -2,7 +2,7 @@
 (() => {
   const url = String(window.ASTUR_PORTAL_SOCIOS_URL || '').trim();
   const isReady = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url);
-  const allowed = new Set(['ping', 'login', 'session', 'logout']);
+  const allowed = new Set(['ping', 'login', 'session', 'logout', 'exam-status', 'exam-start', 'exam-save', 'exam-submit', 'exam-abandon', 'suggestion', 'pro-export']);
   async function request(action, parameters = {}) {
     if (!isReady) throw new Error('API no configurada.');
     if (!allowed.has(action)) throw new Error('Acción no admitida.');
